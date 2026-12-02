@@ -18,13 +18,13 @@ function pngDimensions(path) {
 }
 
 test('JavaScript sources pass Node syntax checks', () => {
-  for (const file of ['storage-adapter.js', 'render-safety.js', 'state-normalizer.js', 'script.js', 'sw.js']) {
+  for (const file of ['storage-adapter.js', 'render-safety.js', 'state-normalizer.js', 'order-pricing.js', 'script.js', 'sw.js']) {
     execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
   }
 });
 
 test('the HTML entry point references existing local assets', () => {
-  for (const asset of ['manifest.webmanifest', 'icons/icon-192.png', 'style.css', 'storage-adapter.js', 'render-safety.js', 'state-normalizer.js', 'script.js']) {
+  for (const asset of ['manifest.webmanifest', 'icons/icon-192.png', 'style.css', 'storage-adapter.js', 'render-safety.js', 'state-normalizer.js', 'order-pricing.js', 'script.js']) {
     assert.ok(html.includes(asset), `index.html must reference ${asset}`);
     assert.ok(existsSync(asset), `${asset} must exist`);
   }
@@ -53,6 +53,7 @@ test('the service-worker app shell contains every core local asset', () => {
     '/storage-adapter.js',
     '/render-safety.js',
     '/state-normalizer.js',
+    '/order-pricing.js',
     '/script.js',
     '/manifest.webmanifest',
     '/icons/icon-192.png',
@@ -274,6 +275,6 @@ test('product cards use native controls without nesting interactive elements', (
   assert.doesNotMatch(script, /class="product-media"[^>]*role="button"/);
 });
 
-test('the service-worker cache is refreshed for the product-card accessibility update', () => {
-  assert.match(serviceWorker, /ridwaan-store-v2\.1\.6/);
+test('the service-worker cache is refreshed for the order pricing update', () => {
+  assert.match(serviceWorker, /ridwaan-store-v2\.1\.7/);
 });
